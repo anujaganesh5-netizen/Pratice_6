@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 60px;
+  background: #ecfdf5;
+}
+
+.skill-box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.skill-box h3 {
+  margin-bottom: 20px;
+  color: #111827;
+}
+
+.skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.skill-row span {
+  font-size: 15px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: conic-gradient(#38bdf8 0deg, #1e293b 0deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle span {
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+}
+.projects-ls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 15px;
+}
+
+.project-card {
+  background: #f9fafb;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+}
+
+.project-card p {
+  font-size: 13px;
+  padding: 8px;
+  color: #374151;
+}
+
+</style>
+<body>
+    <section class="skills">
+
+  <!-- TECH -->
+  <div class="skill-box">
+    <h3>Tech</h3>
+
+    <div class="skill-row">
+      <span>HTML</span>
+      <div class="circle" data-percent="50"><span>0%</span></div>
+    </div>
+
+    <div class="skill-row">
+      <span>CSS</span>
+      <div class="circle" data-percent="60"><span>0%</span></div>
+    </div>
+
+    <div class="skill-row">
+      <span>JavaScript</span>
+      <div class="circle" data-percent="30"><span>0%</span></div>
+    </div>
+  </div>
+
+  <!-- PROBLEM SOLVING -->
+  <div class="skill-box">
+    <h3>Problem Solving</h3>
+
+    <div class="skill-row">
+      <span>Logic</span>
+      <div class="circle" data-percent="70"><span>0%</span></div>
+    </div>
+  </div>
+
+  <!-- ENGLISH -->
+  <div class="skill-box">
+    <h3>English</h3>
+
+    <div class="skill-row">
+      <span>Speaking</span>
+      <div class="circle" data-percent="80"><span>0%</span></div>
+    </div>
+
+    <div class="skill-row">
+      <span>Writing</span>
+      <div class="circle" data-percent="75"><span>0%</span></div>
+    </div>
+  </div>
+
+  <!-- LIFE SKILLS -->
+  <!-- LIFE SKILLS -->
+<div class="skill-box">
+  <h3>Life Skills</h3>
+
+  <div class="projects-ls">
+    <div class="project-card">
+      <img src="images/project1.jpg" alt="Project 1">
+      <p>Team Collaboration</p>
+    </div>
+
+    <div class="project-card">
+      <img src="images/project2.jpg" alt="Project 2">
+      <p>Time Management</p>
+    </div>
+
+    <div class="project-card">
+      <img src="images/project3.jpg" alt="Project 3">
+      <p>Communication</p>
+    </div>
+  </div>
+</div>
+
+</section>
+<script>
+    document.querySelectorAll(".circle").forEach(circle => {
+  let percent = circle.dataset.percent;
+  let span = circle.querySelector("span");
+  let count = 0;
+
+  let interval = setInterval(() => {
+    if (count >= percent) {
+      clearInterval(interval);
+    } else {
+      count++;
+      circle.style.background =
+        `conic-gradient(#38bdf8 ${count * 3.6}deg, #1e293b ${count * 3.6}deg 360deg)`;
+      span.textContent = count + "%";
+    }
+  }, 20);
+});
+
+</script>
+</body>
+</html>

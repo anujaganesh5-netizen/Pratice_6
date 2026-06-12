@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Circle</title>
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #0f172a;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .circle-skill {
+      text-align: center;
+    }
+
+    .circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: conic-gradient(#38bdf8 0deg, #1e293b 0deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .circle span {
+      font-weight: bold;
+      font-size: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="circle-skill">
+    <div class="circle" data-percent="80">
+      <span>0%</span>
+    </div>
+    <p>CSS</p>
+  </div>
+
+  <script>
+    document.querySelectorAll(".circle").forEach(circle => {
+      let percent = circle.dataset.percent;
+      let span = circle.querySelector("span");
+      let count = 0;
+
+      let interval = setInterval(() => {
+        if (count >= percent) {
+          clearInterval(interval);
+        } else {
+          count++;
+          circle.style.background =
+            `conic-gradient(#38bdf8 ${count * 3.6}deg, #1e293b ${count * 3.6}deg 360deg)`;
+          span.textContent = count + "%";
+        }
+      }, 20);
+    });
+  </script>
+
+</body>
+</html>

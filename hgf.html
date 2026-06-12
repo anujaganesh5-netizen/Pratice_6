@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Skill Boxes with Progress</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 40px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Box */
+.skill-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Circular Progress */
+.progress-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #4caf50 calc(var(--percent) * 1%),
+        #ddd 0%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+}
+
+.progress-circle span {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Content */
+.content h3 {
+    margin: 0;
+    color: #333;
+}
+
+.content ul {
+    padding-left: 18px;
+    margin-top: 8px;
+}
+
+.content ul li {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="skill-box">
+        <div class="progress-circle" style="--percent:85">
+            <span>85%</span>
+        </div>
+        <div class="content">
+            <h3>Tech</h3>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="skill-box">
+      
+        <div class="content">
+            <h3>Problem Solving</h3>
+           
+        </div>
+    </div>
+
+    <div class="skill-box">
+       
+        <div class="content">
+            <h3>English</h3>
+            <ul>
+                <li>Speaking</li>
+                <li>Writing</li>
+                <li>Reading</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="skill-box">
+        
+        <div class="content">
+            <h3>Life Skills</h3>
+            <ul>
+                <li>Communication</li>
+                <li>Time Management</li>
+                <li>Teamwork</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
